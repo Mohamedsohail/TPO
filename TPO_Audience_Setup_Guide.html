@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TPO — Step-by-Step Audience Setup Guide</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0f172a;color:#e2e8f0}
+.hero{background:linear-gradient(135deg,#1e3a5f,#0f172a);padding:28px;text-align:center;border-bottom:3px solid #2563eb}
+.hero h1{font-size:24px;color:#fff}.hero h1 span{color:#60a5fa}
+.hero .sub{color:#94a3b8;font-size:13px;margin-top:6px}
+
+.nav{position:sticky;top:0;z-index:100;background:#0f172a;border-bottom:2px solid #2563eb;display:flex;overflow-x:auto}
+.nav a{padding:13px 20px;color:#94a3b8;text-decoration:none;font-size:12px;font-weight:600;white-space:nowrap;border-bottom:3px solid transparent;transition:all .2s}
+.nav a:hover,.nav a.active{color:#60a5fa;border-bottom-color:#3b82f6;background:#1e293b}
+
+.section{display:none;padding:20px}.section.active{display:block}
+
+.stitle{padding:18px 0 10px;font-size:16px;font-weight:600;color:#60a5fa;display:flex;align-items:center;gap:8px}
+.stitle::before{content:'';width:4px;height:20px;background:#3b82f6;border-radius:2px}
+
+.step-box{background:#1e293b;border-radius:10px;margin:12px 0;overflow:hidden}
+.step-head{background:#334155;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.step-num{background:#2563eb;color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0}
+.step-head h3{font-size:14px;color:#e2e8f0}
+.step-body{padding:14px 16px}
+.step-body p{font-size:12px;color:#94a3b8;margin-bottom:8px}
+
+.field{display:grid;grid-template-columns:200px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid #0f172a}
+.field:last-child{border:none}
+.field .flabel{color:#64748b;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.field .fval{color:#e2e8f0;font-size:12px;font-weight:500}
+.field .fval.blue{color:#60a5fa}
+.field .fval.green{color:#4ade80}
+.field .fval.yellow{color:#fbbf24}
+.field .fval.red{color:#f87171}
+
+.interest-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.interest-tag{background:#0f172a;border:1px solid #334155;border-radius:8px;padding:8px 12px;font-size:11px}
+.interest-tag .itop{color:#60a5fa;font-weight:600;margin-bottom:2px}
+.interest-tag .isub{color:#64748b;font-size:10px}
+
+.warning-box{background:#78350f;border:1px solid #f59e0b;border-radius:8px;padding:14px;margin:12px 0;font-size:12px;color:#fef3c7}
+.tip-box{background:#064e3b;border:1px solid #22c55e;border-radius:8px;padding:14px;margin:12px 0;font-size:12px;color:#d1fae5}
+.danger-box{background:#7f1d1d;border:1px solid #ef4444;border-radius:8px;padding:14px;margin:12px 0;font-size:12px;color:#fee2e2}
+
+.vs-box{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.vs-card{border-radius:8px;padding:14px;font-size:11px}
+.vs-good{background:#064e3b;border:1px solid #22c55e}
+.vs-bad{background:#7f1d1d;border:1px solid #ef4444}
+.vs-card h5{margin-bottom:6px;font-size:12px}
+
+/* Summary Table */
+.sum-table{width:100%;border-collapse:collapse;font-size:11px;margin:15px 0;background:#1e293b;border-radius:10px;overflow:hidden}
+.sum-table th{background:#334155;color:#60a5fa;padding:10px;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.5px}
+.sum-table td{padding:8px 10px;border-bottom:1px solid #0f172a;color:#cbd5e1}
+.sum-table tr:last-child td{border:none}
+
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600}
+.tag-on{background:#064e3b;color:#4ade80}
+.tag-off{background:#7f1d1d;color:#f87171}
+
+/* Mistake cards */
+.mistake-card{background:#1e293b;border-radius:10px;padding:16px;margin:12px 0;border-left:4px solid #ef4444}
+.mistake-card h4{color:#f87171;font-size:13px;margin-bottom:6px}
+.mistake-card p{color:#94a3b8;font-size:12px;margin-bottom:4px}
+.mistake-card .fix{color:#4ade80;font-weight:600}
+
+.chk{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:12px}
+.chk-icon{color:#22c55e;flex-shrink:0}
+.chk-x{color:#ef4444;flex-shrink:0}
+
+.px{padding:0 20px 15px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+@media(max-width:900px){.g2,.interest-grid,.vs-box{grid-template-columns:1fr}}
+
+.footer{text-align:center;padding:20px;color:#475569;font-size:11px;border-top:1px solid #1e293b;margin-top:20px}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>AUDIENCE SETUP GUIDE — <span>Step by Step</span></h1>
+  <div class="sub">The Park Origin (TPO) | NH4 Thandalam, Poonamallee, Chennai | Budget: ₹6,000/day | Target CPL: ₹300-350 | Every field, every click, every setting in Meta Ads Manager</div>
+</div>
+
+<!-- NAVIGATION -->
+<div class="nav">
+  <a href="#" id="nav-pre" class="active" onclick="showTab('pre')">⚙️ Pre-Setup</a>
+  <a href="#" id="nav-ad1" onclick="showTab('ad1')">1️⃣ Premium Market Tamizha</a>
+  <a href="#" id="nav-ad2" onclick="showTab('ad2')">2️⃣ Poonamallee Optimized</a>
+  <a href="#" id="nav-ad3" onclick="showTab('ad3')">3️⃣ Sriperumbudur IT</a>
+  <a href="#" id="nav-ad4" onclick="showTab('ad4')">4️⃣ Avadi-Ambattur NRI</a>
+  <a href="#" id="nav-ad5" onclick="showTab('ad5')">5️⃣ Retargeting Website</a>
+  <a href="#" id="nav-ad6" onclick="showTab('ad6')">6️⃣ Retargeting Form Openers</a>
+  <a href="#" id="nav-mistakes" onclick="showTab('mistakes')">🚫 Common Mistakes</a>
+</div>
+
+<!-- ============================================ -->
+<!-- PRE-SETUP -->
+<!-- ============================================ -->
+<div class="section active" id="pre">
+  <div class="stitle">Before You Create Any Adset — Do These First</div>
+
+  <!-- Step 1: Custom Audiences -->
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">1</div><h3>Create Custom Audiences (You'll need these for Adsets 5 & 6)</h3></div>
+    <div class="step-body">
+      <p>Go to: <strong style="color:#60a5fa">Meta Ads Manager → Audiences → Create Audience → Custom Audience</strong></p>
+      <div class="field"><div class="flabel">Audience 1</div><div class="fval blue">Website Traffic → People who visited propshell.com/park-origin-thandalam OR parkorigin.propshell.com → Last 180 days</div></div>
+      <div class="field"><div class="flabel">Audience 2</div><div class="fval blue">Lead Form → People who opened but didn't submit → Last 90 days</div></div>
+      <div class="field"><div class="flabel">Audience 3</div><div class="fval blue">Video → People who watched 50%+ of any TPO video → Last 90 days</div></div>
+      <div class="field"><div class="flabel">Audience 4</div><div class="fval blue">Customer List → Upload your best leads (Hot + Warm from CRM) as CSV</div></div>
+      <div class="tip-box">💡 <strong>PRO TIP:</strong> Upload at least 100 customer emails/phones for the Customer List. Meta needs minimum 100 matches to create a Lookalike. Your 170 current leads should be enough — export ALL leads from the last 30 days and upload as CSV.</div>
+    </div>
+  </div>
+
+  <!-- Step 2: Lookalike -->
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">2</div><h3>Create Lookalike Audiences (For Retargeting campaigns)</h3></div>
+    <div class="step-body">
+      <p>Go to: <strong style="color:#60a5fa">Audiences → Create Audience → Lookalike Audience</strong></p>
+      <div class="field"><div class="flabel">Source</div><div class="fval green">Customer List (your best leads uploaded above)</div></div>
+      <div class="field"><div class="flabel">Location</div><div class="fval">Tamil Nadu, India</div></div>
+      <div class="field"><div class="flabel">Size</div><div class="fval green">1% (most similar — highest quality)</div></div>
+      <div class="field"><div class="flabel">Also Create</div><div class="fval yellow">2% (for later testing if 1% audience exhausts)</div></div>
+      <div class="warning-box">⏳ <strong>NOTE:</strong> Lookalike audiences take 6-24 hours to populate. Create these TODAY so they're ready when you launch.</div>
+    </div>
+  </div>
+
+  <!-- Step 3: Pixel -->
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">3</div><h3>Verify Meta Pixel on Both Landing Pages</h3></div>
+    <div class="step-body">
+      <p>Go to: <strong style="color:#60a5fa">Events Manager → Pixels → Check both TPO landing pages</strong></p>
+      <div class="field"><div class="flabel">Landing Page 1</div><div class="fval blue">propshell.com/park-origin-thandalam</div></div>
+      <div class="field"><div class="flabel">Landing Page 2</div><div class="fval blue">parkorigin.propshell.com</div></div>
+      <div class="field"><div class="flabel">Verify Events</div><div class="fval green">PageView, Lead, ViewContent should be firing</div></div>
+      <div class="field"><div class="flabel">Test Tool</div><div class="fval">Events Manager → Test Events → Open landing page → Confirm events appear</div></div>
+      <div class="field"><div class="flabel">Aggregated Events</div><div class="fval">Configure: Lead (Priority 1), ViewContent (Priority 2)</div></div>
+    </div>
+  </div>
+
+  <!-- Step 4: Campaign Level -->
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">4</div><h3>Campaign Level Setup (Before Adsets)</h3></div>
+    <div class="step-body">
+      <p>Go to: <strong style="color:#60a5fa">Ads Manager → + Create → Campaign</strong></p>
+      <div class="field"><div class="flabel">Campaign Objective</div><div class="fval green">Leads</div></div>
+      <div class="field"><div class="flabel">Campaign Name</div><div class="fval blue">TPO_LeadGen_ProvenWinners — Apr 2026</div></div>
+      <div class="field"><div class="flabel">Special Ad Category</div><div class="fval">NONE (Real Estate not restricted in India)</div></div>
+      <div class="field"><div class="flabel">Campaign Budget</div><div class="fval green">Turn ON Advantage Campaign Budget (CBO)</div></div>
+      <div class="field"><div class="flabel">Daily Budget</div><div class="fval green">₹3,500 (Campaign 1 — Proven Winners)</div></div>
+      <div class="field"><div class="flabel">Bid Strategy</div><div class="fval yellow">Cost Cap → Enter ₹350</div></div>
+      <div class="danger-box">🚫 <strong>DO NOT</strong> select "Lowest Cost" — it will spend your full budget with no CPL control. Always use <strong>Cost Cap ₹350</strong> for lead gen campaigns. This tells Meta to aim for leads near ₹350.</div>
+
+      <div class="tip-box">💡 <strong>3-CAMPAIGN SETUP:</strong> You'll create 3 separate campaigns total:<br><br>
+        <strong style="color:#4ade80">Campaign 1:</strong> TPO_LeadGen_ProvenWinners — ₹3,500/day (Adsets 1 & 2)<br>
+        <strong style="color:#60a5fa">Campaign 2:</strong> TPO_LeadGen_NewGeos — ₹1,300/day (Adsets 3 & 4)<br>
+        <strong style="color:#c084fc">Campaign 3:</strong> TPO_Retargeting — ₹1,200/day (Adsets 5 & 6)<br><br>
+        Total: ₹6,000/day | Repeat this Campaign Level setup for each campaign with the respective budget.
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 5: Lead Form -->
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">5</div><h3>Create New "Higher Intent" Lead Form</h3></div>
+    <div class="step-body">
+      <p>Go to: <strong style="color:#60a5fa">Ads Manager → Instant Forms → Create New Form</strong></p>
+      <div class="field"><div class="flabel">Form Type</div><div class="fval green">Higher Intent ← NOT "More Volume"</div></div>
+      <div class="field"><div class="flabel">Pre-filled Fields</div><div class="fval">Full Name, Phone Number, Email (auto-filled from Facebook)</div></div>
+      <div class="field"><div class="flabel">Custom Question 1</div><div class="fval blue">"When are you planning to buy a plot?"<br>→ Within 3 months / 3-6 months / Within 1 year / Just exploring</div></div>
+      <div class="field"><div class="flabel">Custom Question 2</div><div class="fval blue">"What is your budget range?"<br>→ ₹50-75 Lakhs / ₹75L-1Cr / Above ₹1Cr / Not decided</div></div>
+      <div class="field"><div class="flabel">Review Screen</div><div class="fval green">YES — Enable (adds friction = filters junk)</div></div>
+      <div class="field"><div class="flabel">Thank You Screen</div><div class="fval blue">Add WhatsApp button → +91 9500 500 205<br>Pre-filled message: "Hi, I'm interested in Park Origin plots at Thandalam"</div></div>
+      <div class="tip-box">💡 <strong>WHY HIGHER INTENT?</strong> "More Volume" forms auto-submit with one tap — you get junk leads with fake numbers. "Higher Intent" adds a review screen where people must confirm their details. CPL goes up slightly but lead quality doubles. This is how you hit ₹300-350 CPL with REAL leads that answer calls.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- ADSET 1: PREMIUM MARKET TAMIZHA -->
+<!-- ============================================ -->
+<div class="section" id="ad1">
+  <div class="stitle">Adset 1: Premium — Market Tamizha Scaling — Full Setup</div>
+  <p style="color:#94a3b8;font-size:12px;padding-bottom:10px">CREATIVE: Market Tamizha (STAR — CPL ₹616, CTR 5.95%) + 2 new variations | GOAL: Scale your best creative to max leads | BUDGET: 33% of total</p>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">1</div><h3>Adset Name & Conversion</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Adset Name</div><div class="fval blue">Adset 1 — Premium MarketTamizha — Apr 2026</div></div>
+      <div class="field"><div class="flabel">Conversion Location</div><div class="fval green">Instant Forms</div></div>
+      <div class="field"><div class="flabel">Performance Goal</div><div class="fval">Maximize number of leads</div></div>
+      <div class="field"><div class="flabel">Facebook Page</div><div class="fval">Select your Propshell / TPO page</div></div>
+      <div class="field"><div class="flabel">Instagram Account</div><div class="fval">Connect your IG account (if available)</div></div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">2</div><h3>Audience Controls — Turn OFF Advantage+ Audience</h3></div>
+    <div class="step-body">
+      <p>This is the most important step. You need manual control.</p>
+      <div class="field"><div class="flabel">Advantage+ Audience</div><div class="fval red">SWITCH OFF ← Click "Switch to original audience options"</div></div>
+      <div class="warning-box">⚠️ <strong>WHY OFF?</strong> Advantage+ Audience lets Meta target anyone — too broad for real estate plots. We need precise control over location, age, and interests. You can test Advantage+ later after you have 50+ lead conversions.</div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">3</div><h3>Location Targeting — CRITICAL</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Location Type</div><div class="fval green">Select: "People LIVING in this location" ← NOT "Recently in"</div></div>
+      <div class="field"><div class="flabel">Location 1</div><div class="fval blue">Chennai, Tamil Nadu → Drop pin on Chennai center → Set radius: <strong>40 km</strong></div></div>
+      <div class="field"><div class="flabel">Location 2</div><div class="fval blue">Bangalore, Karnataka → Drop pin → Set radius: <strong>25 km</strong> (NRI/investor angle)</div></div>
+      <div class="field"><div class="flabel">Location 3</div><div class="fval blue">Coimbatore, Tamil Nadu → Drop pin → Set radius: <strong>20 km</strong> (TN investors)</div></div>
+      <div class="danger-box">🚫 <strong>CRITICAL:</strong> Always select "People LIVING in this location" — NOT "Everyone in this location" or "People recently in this location." Tourists and travelers will waste your budget with junk leads that never convert for plot purchases.</div>
+      <div class="tip-box">💡 <strong>WHY 40km + BANGALORE + COIMBATORE?</strong> This is your PREMIUM audience — the widest net of serious property investors. Market Tamizha already proved it works at ₹616 CPL with this audience. Bangalore captures TN NRIs working there. Coimbatore has high property investment intent.</div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">4</div><h3>Age & Gender</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Age Range</div><div class="fval green">28 — 55</div></div>
+      <div class="field"><div class="flabel">Gender</div><div class="fval">All Genders</div></div>
+      <div class="tip-box">💡 <strong>WHY 28-55?</strong> TPO plots start at ₹67 Lakhs. Under 28 rarely have this budget. Over 55 are less likely to buy construction-ready plots. 28-55 is the sweet spot for premium plot investors.</div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">5</div><h3>Detailed Targeting — Interests (THE KEY STEP)</h3></div>
+    <div class="step-body">
+      <p>Click "Browse" → Search and add these interests one by one:</p>
+      <div class="interest-grid">
+        <div class="interest-tag"><div class="itop">Real estate</div><div class="isub">Interests → Business & Industry</div></div>
+        <div class="interest-tag"><div class="itop">Property</div><div class="isub">Interests → Business & Industry</div></div>
+        <div class="interest-tag"><div class="itop">Real estate investing</div><div class="isub">Interests → Business & Industry</div></div>
+        <div class="interest-tag"><div class="itop">Residential area</div><div class="isub">Interests → Real Estate</div></div>
+        <div class="interest-tag"><div class="itop">Land for sale</div><div class="isub">Search: "Land" → select related</div></div>
+        <div class="interest-tag"><div class="itop">Property investment</div><div class="isub">Interests → Business</div></div>
+        <div class="interest-tag"><div class="itop">Home loan</div><div class="isub">Interests → Finance → Loan</div></div>
+        <div class="interest-tag"><div class="itop">Home buyers</div><div class="isub">Interests → Real Estate</div></div>
+        <div class="interest-tag"><div class="itop">NRI investment India</div><div class="isub">Search: "NRI" → select related</div></div>
+        <div class="interest-tag"><div class="itop">Villa plots</div><div class="isub">Search: "Villa" → select related</div></div>
+      </div>
+      <div class="warning-box">⚠️ <strong>IMPORTANT — ALL interests are OR logic, not AND.</strong> This means Meta will show ads to people who match ANY of these interests. That's correct — it creates a broader pool. Do NOT click "Narrow Audience" for this adset.</div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">6</div><h3>Detailed Targeting — Behaviors (Optional Layer)</h3></div>
+    <div class="step-body">
+      <div class="interest-grid">
+        <div class="interest-tag"><div class="itop">Engaged Shoppers</div><div class="isub">Behaviors → Purchase behavior</div></div>
+        <div class="interest-tag"><div class="itop">Frequent international travelers</div><div class="isub">Behaviors → Travel</div></div>
+      </div>
+      <div class="tip-box">💡 These behaviors help filter low-intent users. "Engaged Shoppers" are more likely to fill forms. "Frequent travelers" captures NRIs.</div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">7</div><h3>Exclusions — Who NOT to show ads to</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Exclude Custom Audience</div><div class="fval red">Existing Leads (people who already submitted your lead form)</div></div>
+      <div class="field"><div class="flabel">Exclude Custom Audience</div><div class="fval red">Page Followers (avoid overlap with retargeting)</div></div>
+      <div class="tip-box">💡 <strong>WHY EXCLUDE?</strong> Without exclusions, Meta shows ads to people who already gave you their number. That's wasted budget — they're already in your CRM. You paid ₹616 for that lead once, don't pay again.</div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">8</div><h3>Placements</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Placement Type</div><div class="fval green">Advantage+ Placements (Recommended) ← KEEP THIS ON</div></div>
+      <div class="tip-box">💡 <strong>WHY Advantage+ Placements?</strong> Unlike audience (which we turned off), letting Meta choose PLACEMENTS is smart — it finds the cheapest leads across FB Feed, IG Feed, Stories, Reels, Audience Network automatically. Don't restrict placements.</div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">9</div><h3>Budget & Schedule</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Budget</div><div class="fval">Controlled by CBO at campaign level (₹3,500/day total for Campaign 1)</div></div>
+      <div class="field"><div class="flabel">Adset Spend Limit (optional)</div><div class="fval yellow">Min: ₹1,200/day — Max: ₹2,500/day</div></div>
+      <div class="field"><div class="flabel">Start Date</div><div class="fval">April 1, 2026 — 12:00 AM</div></div>
+      <div class="field"><div class="flabel">End Date</div><div class="fval">No end date (continuous)</div></div>
+      <div class="field"><div class="flabel">Ad Scheduling</div><div class="fval">Run ads all the time (optimize later based on data)</div></div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">10</div><h3>Expected Audience Size — Check Before Saving</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Estimated Audience Size</div><div class="fval green">Should show: 3,000,000 — 8,000,000 (3M-8M)</div></div>
+      <div class="field"><div class="flabel">If Too Small (&lt; 500K)</div><div class="fval yellow">Remove some interests or expand age range to 25-58</div></div>
+      <div class="field"><div class="flabel">If Too Large (&gt; 15M)</div><div class="fval yellow">Add 1-2 more interests using "Narrow Audience" (AND logic)</div></div>
+      <div class="tip-box">🎯 <strong>SWEET SPOT:</strong> 2M-8M audience size is ideal for ₹2,000/day budget. Too small = high frequency, ad fatigue. Too large = wasted impressions on unqualified people.</div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">🎨</div><h3>Ads to Add in This Adset</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Ad 1 (STAR)</div><div class="fval green">Market Tamizha — duplicate from old campaign. Attach new Higher Intent lead form.</div></div>
+      <div class="field"><div class="flabel">Ad 2 (NEW)</div><div class="fval blue">Market Tamizha V2 — Same Tamil hook, new angle: "₹67 Lakhs-la NH4 Highway-la Own Plot — Ready for Construction"</div></div>
+      <div class="field"><div class="flabel">Ad 3 (NEW)</div><div class="fval blue">Market Tamizha V3 — Location map creative showing NH4 + proposed metro + SIPCOT proximity</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- ADSET 2: POONAMALLEE OPTIMIZED -->
+<!-- ============================================ -->
+<div class="section" id="ad2">
+  <div class="stitle">Adset 2: Poonamallee Optimized — Full Setup</div>
+  <p style="color:#94a3b8;font-size:12px;padding-bottom:10px">CREATIVE: Creative ads (CPL ₹739) + Market Tamizha | GOAL: Volume from local geo-targeted audience | BUDGET: 25% of Campaign 1</p>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">1</div><h3>Adset Name & Conversion</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Adset Name</div><div class="fval blue">Adset 2 — Poonamallee Optimized — Apr 2026</div></div>
+      <div class="field"><div class="flabel">Conversion Location</div><div class="fval green">Instant Forms</div></div>
+      <div class="field"><div class="flabel">Performance Goal</div><div class="fval">Maximize number of leads</div></div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">2</div><h3>Audience Controls</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Advantage+ Audience</div><div class="fval red">SWITCH OFF</div></div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">3</div><h3>Location — Hyper-Local Targeting</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Location Type</div><div class="fval green">"People LIVING in this location"</div></div>
+      <div class="field"><div class="flabel">Location 1</div><div class="fval blue">Poonamallee, Chennai → Drop pin → <strong>15 km</strong> radius</div></div>
+      <div class="field"><div class="flabel">Location 2</div><div class="fval blue">Thandalam → Drop pin → <strong>10 km</strong> radius</div></div>
+      <div class="tip-box">💡 <strong>WHY HYPER-LOCAL?</strong> People living near Poonamallee/Thandalam know the area, know Rajalakshmi Engineering College, and are most likely to visit the site. "Opposite Rajalakshmi College" USP hits hardest with this audience. They're within 15 min drive of TPO.</div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">4</div><h3>Age & Gender</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Age Range</div><div class="fval green">30 — 50</div></div>
+      <div class="field"><div class="flabel">Gender</div><div class="fval">All Genders</div></div>
+      <div class="tip-box">💡 <strong>WHY 30-50?</strong> Local Poonamallee buyers tend to be established families looking for plot+construction. Slightly tighter age than Premium to focus on serious buyers who can afford ₹67L+.</div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">5</div><h3>Detailed Targeting — Interests</h3></div>
+    <div class="step-body">
+      <div class="interest-grid">
+        <div class="interest-tag"><div class="itop">Home loan</div><div class="isub">Interests → Finance → Loan</div></div>
+        <div class="interest-tag"><div class="itop">Property</div><div class="isub">Interests → Business & Industry</div></div>
+        <div class="interest-tag"><div class="itop">DTCP approved plots</div><div class="isub">Search: "DTCP" → select related</div></div>
+        <div class="interest-tag"><div class="itop">Vasthu / Vastu</div><div class="isub">Search: "Vastu" → select related</div></div>
+        <div class="interest-tag"><div class="itop">Home construction</div><div class="isub">Interests → Home & Garden</div></div>
+        <div class="interest-tag"><div class="itop">Real estate</div><div class="isub">Interests → Business & Industry</div></div>
+        <div class="interest-tag"><div class="itop">Property registration</div><div class="isub">Search: "Property registration"</div></div>
+        <div class="interest-tag"><div class="itop">Land for sale</div><div class="isub">Search: "Land" → select related</div></div>
+      </div>
+      <div class="tip-box">💡 <strong>NARROW AUDIENCE OPTION:</strong> For this adset, you CAN use "Narrow Audience" (AND logic). Set it as:<br>Must match: <strong>Home loan OR DTCP approved plots OR Vasthu</strong><br>AND must also match: <strong>Real estate OR Property OR Land for sale</strong><br>This ensures you reach people interested in BOTH local housing AND property — not random Home loan browsers.</div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">6</div><h3>Exclusions</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Exclude</div><div class="fval red">Existing Leads (submitted form previously)</div></div>
+      <div class="field"><div class="flabel">Exclude</div><div class="fval red">Adset 1 audiences (to prevent overlap) — Optional but recommended</div></div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">7</div><h3>Placements & Schedule</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Placements</div><div class="fval green">Advantage+ Placements (keep ON)</div></div>
+      <div class="field"><div class="flabel">Adset Spend Limit</div><div class="fval yellow">Min: ₹800/day — Max: ₹1,800/day</div></div>
+      <div class="field"><div class="flabel">Start Date</div><div class="fval">April 1, 2026</div></div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">8</div><h3>Expected Audience Size</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Target Size</div><div class="fval green">500,000 — 2,000,000 (500K-2M)</div></div>
+      <div class="field"><div class="flabel">If Too Small (&lt; 200K)</div><div class="fval yellow">Remove "Narrow Audience" AND logic, keep all interests as OR</div></div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">🎨</div><h3>Ads to Add</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Ad 1 (PROVEN)</div><div class="fval green">Creative ads — duplicate from old campaign. Attach new Higher Intent form.</div></div>
+      <div class="field"><div class="flabel">Ad 2 (STAR)</div><div class="fval green">Market Tamizha — duplicate. Best performer, test in this geo.</div></div>
+      <div class="field"><div class="flabel">Ad 3 (TEST)</div><div class="fval blue">NEW: Plot vs Apartment comparison carousel (4-5 slides)</div></div>
+      <div class="danger-box">🚫 <strong>DO NOT USE:</strong> "Market Tamizha – Copy" (CPL ₹2,275 in this geo!), "Video ad" (CPL ₹2,959), or "Video ad – Copy". These are confirmed money-wasters in Poonamallee.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- ADSET 3: SRIPERUMBUDUR IT CORRIDOR -->
+<!-- ============================================ -->
+<div class="section" id="ad3">
+  <div class="stitle">Adset 3: Sriperumbudur IT Corridor — Full Setup (NEW GEO)</div>
+  <p style="color:#94a3b8;font-size:12px;padding-bottom:10px">CREATIVE: Market Tamizha + Creative ads | GOAL: Reach IT/manufacturing professionals near SIPCOT | BUDGET: Campaign 2 (₹700/day)</p>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">1</div><h3>Adset Name & Conversion</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Adset Name</div><div class="fval blue">Adset 3 — Sriperumbudur IT Corridor — Apr 2026</div></div>
+      <div class="field"><div class="flabel">Conversion Location</div><div class="fval green">Instant Forms</div></div>
+      <div class="field"><div class="flabel">Performance Goal</div><div class="fval">Maximize number of leads</div></div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">2</div><h3>Audience Controls</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Advantage+ Audience</div><div class="fval red">SWITCH OFF</div></div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">3</div><h3>Location — IT Hub Targeting</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Location Type</div><div class="fval green">"People LIVING in this location"</div></div>
+      <div class="field"><div class="flabel">Location 1</div><div class="fval blue">Sriperumbudur → Drop pin → <strong>15 km</strong> radius</div></div>
+      <div class="field"><div class="flabel">Location 2</div><div class="fval blue">Oragadam → Drop pin → <strong>10 km</strong> radius (SIPCOT industrial zone)</div></div>
+      <div class="tip-box">💡 <strong>WHY THIS GEO?</strong> SIPCOT Industrial Park is just 3km from TPO. IT and manufacturing professionals here commute daily on NH4. "3 km from SIPCOT" and "Opposite Rajalakshmi College" USPs hit HARD. This replaces the old Thandalam adset (CPL ₹938, CPC ₹85 — terrible).</div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">4</div><h3>Age & Gender</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Age Range</div><div class="fval green">25 — 45</div></div>
+      <div class="field"><div class="flabel">Gender</div><div class="fval">All Genders</div></div>
+      <div class="tip-box">💡 <strong>WHY 25-45?</strong> IT corridor professionals are younger. Many are first-time land buyers looking for construction-ready plots near their workplace. Younger age = higher digital engagement = better CTR.</div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">5</div><h3>Detailed Targeting — Interests</h3></div>
+    <div class="step-body">
+      <div class="interest-grid">
+        <div class="interest-tag"><div class="itop">IT professionals</div><div class="isub">Search: "Information technology"</div></div>
+        <div class="interest-tag"><div class="itop">Software engineer</div><div class="isub">Interests → Technology</div></div>
+        <div class="interest-tag"><div class="itop">Manufacturing</div><div class="isub">Interests → Business & Industry</div></div>
+        <div class="interest-tag"><div class="itop">Home construction</div><div class="isub">Interests → Home & Garden</div></div>
+        <div class="interest-tag"><div class="itop">Property investment</div><div class="isub">Interests → Business</div></div>
+        <div class="interest-tag"><div class="itop">Real estate</div><div class="isub">Interests → Business & Industry</div></div>
+      </div>
+      <div class="warning-box">⚠️ <strong>USE NARROW AUDIENCE (AND logic):</strong><br>Must match: <strong>IT professionals OR Software engineer OR Manufacturing</strong><br>AND must also match: <strong>Property investment OR Real estate OR Home construction</strong><br>This ensures you reach WORKING professionals interested in property — not random IT people.</div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">6</div><h3>Placements, Exclusions & Schedule</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Placements</div><div class="fval green">Advantage+ Placements</div></div>
+      <div class="field"><div class="flabel">Exclude</div><div class="fval red">Existing Leads</div></div>
+      <div class="field"><div class="flabel">Adset Spend Limit</div><div class="fval yellow">Min: ₹400/day — Max: ₹1,000/day</div></div>
+      <div class="field"><div class="flabel">Expected Audience</div><div class="fval">300,000 — 1,000,000 (300K-1M)</div></div>
+      <div class="field"><div class="flabel">Kill Criteria</div><div class="fval red">If CPL above ₹500 after 14 days → pause & reallocate to Premium/Poonamallee</div></div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">🎨</div><h3>Ads to Add</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Ad 1 (STAR)</div><div class="fval green">Market Tamizha — "SIPCOT 3km away" angle</div></div>
+      <div class="field"><div class="flabel">Ad 2 (PROVEN)</div><div class="fval green">Creative ads — proven volume driver</div></div>
+      <div class="field"><div class="flabel">Ad 3 (TEST)</div><div class="fval blue">Plot vs Apartment carousel — investment angle for IT professionals</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- ADSET 4: AVADI-AMBATTUR NRI -->
+<!-- ============================================ -->
+<div class="section" id="ad4">
+  <div class="stitle">Adset 4: Avadi-Ambattur NRI — Full Setup (NEW GEO)</div>
+  <p style="color:#94a3b8;font-size:12px;padding-bottom:10px">CREATIVE: Market Tamizha + Creative ads | GOAL: Reach investors & families looking for affordable plots | BUDGET: Campaign 2 (₹600/day)</p>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">1</div><h3>Adset Name & Conversion</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Adset Name</div><div class="fval blue">Adset 4 — Avadi Ambattur NRI — Apr 2026</div></div>
+      <div class="field"><div class="flabel">Conversion Location</div><div class="fval green">Instant Forms</div></div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">2</div><h3>Audience Controls</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Advantage+ Audience</div><div class="fval red">SWITCH OFF</div></div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">3</div><h3>Location — Mid-Distance Targeting</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Location Type</div><div class="fval green">"People LIVING in this location"</div></div>
+      <div class="field"><div class="flabel">Location 1</div><div class="fval blue">Avadi → Drop pin → <strong>15 km</strong> radius</div></div>
+      <div class="field"><div class="flabel">Location 2</div><div class="fval blue">Ambattur → Drop pin → <strong>10 km</strong> radius</div></div>
+      <div class="field"><div class="flabel">Location 3</div><div class="fval blue">Porur → Drop pin → <strong>10 km</strong> radius</div></div>
+      <div class="tip-box">💡 <strong>WHY AVADI-AMBATTUR?</strong> Mid-income families priced out of Chennai city. The proposed Thandalam Metro Station is a massive future appreciation play. "₹4,490/sq ft with metro coming" and "DTCP + RERA Approved" angles are powerful for value-seeking families 15-25km from TPO.</div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">4</div><h3>Age & Gender</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Age Range</div><div class="fval green">28 — 50</div></div>
+      <div class="field"><div class="flabel">Gender</div><div class="fval">All Genders</div></div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">5</div><h3>Detailed Targeting — Interests</h3></div>
+    <div class="step-body">
+      <div class="interest-grid">
+        <div class="interest-tag"><div class="itop">Real estate</div><div class="isub">Interests → Business & Industry</div></div>
+        <div class="interest-tag"><div class="itop">Home loan</div><div class="isub">Interests → Finance → Loan</div></div>
+        <div class="interest-tag"><div class="itop">Plot purchase</div><div class="isub">Search: "Plot" → select related</div></div>
+        <div class="interest-tag"><div class="itop">Land investment</div><div class="isub">Search: "Land investment"</div></div>
+        <div class="interest-tag"><div class="itop">Family homes</div><div class="isub">Interests → Home & Garden</div></div>
+        <div class="interest-tag"><div class="itop">Investment</div><div class="isub">Interests → Business & Industry → Finance</div></div>
+      </div>
+      <p style="font-size:12px;color:#94a3b8;margin-top:10px">💡 <strong>NO "Narrow Audience"</strong> for this adset. Keep all interests as OR (broad). The ₹67L price point naturally filters out unqualified people. Let Meta optimize delivery.</p>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">6</div><h3>Placements, Exclusions & Schedule</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Placements</div><div class="fval green">Advantage+ Placements</div></div>
+      <div class="field"><div class="flabel">Exclude</div><div class="fval red">Existing Leads</div></div>
+      <div class="field"><div class="flabel">Adset Spend Limit</div><div class="fval yellow">Min: ₹350/day — Max: ₹900/day</div></div>
+      <div class="field"><div class="flabel">Expected Audience</div><div class="fval">1,000,000 — 4,000,000 (1M-4M)</div></div>
+      <div class="field"><div class="flabel">Kill Criteria</div><div class="fval red">If CPL above ₹500 after 14 days → reallocate to Sriperumbudur</div></div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">🎨</div><h3>Ads to Add</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Ad 1 (STAR)</div><div class="fval green">Market Tamizha — Investment + metro appreciation angle</div></div>
+      <div class="field"><div class="flabel">Ad 2 (PROVEN)</div><div class="fval green">Creative ads — proven volume driver</div></div>
+      <div class="danger-box">🚫 <strong>DO NOT USE:</strong> "Video ad", "Video ad – Copy", or "Ad 1 sanjay sami". Only use proven performers in new geos.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- ADSET 5: RETARGETING WEBSITE VISITORS -->
+<!-- ============================================ -->
+<div class="section" id="ad5">
+  <div class="stitle">Adset 5: Retargeting — Website Visitors — Full Setup</div>
+  <p style="color:#94a3b8;font-size:12px;padding-bottom:10px">CREATIVE: Market Tamizha + Creative ads | GOAL: Convert warm visitors into leads | BUDGET: Campaign 3 (₹600/day)</p>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">⚡</div><h3>PRE-REQUISITE — Must Be Done BEFORE This Adset</h3></div>
+    <div class="step-body">
+      <div class="danger-box">You must have already created the Custom Audiences in Pre-Setup (Tab 1). If not, go back and create them now. Website Traffic audience populates in 1-2 hours.</div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">1</div><h3>Adset Name & Conversion</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Adset Name</div><div class="fval blue">Adset 5 — Retargeting Website Visitors — Apr 2026</div></div>
+      <div class="field"><div class="flabel">Conversion Location</div><div class="fval green">WhatsApp ← Higher quality for warm audience</div></div>
+      <div class="field"><div class="flabel">Performance Goal</div><div class="fval">Maximize number of conversations</div></div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">2</div><h3>Audience — USE Custom Audiences</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Advantage+ Audience</div><div class="fval red">SWITCH OFF</div></div>
+      <div class="field"><div class="flabel">Custom Audiences</div><div class="fval green">Select: "Website Traffic — propshell.com/park-origin-thandalam — 180 days"</div></div>
+      <div class="field"><div class="flabel">Also Include</div><div class="fval green">Select: "Video Viewers 50%+ — 90 days"</div></div>
+      <div class="danger-box">🚫 <strong>DO NOT</strong> add any interests or behaviors to this adset! The Custom Audience IS your targeting. Adding interests on top shrinks it too much and prevents Meta from optimizing. These are WARM people who already visited your site.</div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">3</div><h3>Location, Age & Gender</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Location</div><div class="fval blue">Tamil Nadu, India (entire state) — keep broad for retargeting</div></div>
+      <div class="field"><div class="flabel">Age Range</div><div class="fval green">25 — 55 (widest range)</div></div>
+      <div class="field"><div class="flabel">Gender</div><div class="fval">All Genders</div></div>
+      <div class="field"><div class="flabel">Interests</div><div class="fval yellow">NONE — Leave blank</div></div>
+      <div class="field"><div class="flabel">Behaviors</div><div class="fval yellow">NONE — Leave blank</div></div>
+      <div class="tip-box">💡 <strong>WHY entire Tamil Nadu?</strong> Retargeting already found people who visited YOUR website. Adding tight location restricts it too much. Let Meta re-engage them wherever they are.</div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">4</div><h3>Placements & Schedule</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Placements</div><div class="fval green">Advantage+ Placements</div></div>
+      <div class="field"><div class="flabel">Adset Spend Limit</div><div class="fval yellow">Min: ₹350/day — Max: ₹800/day</div></div>
+      <div class="field"><div class="flabel">Frequency Cap</div><div class="fval yellow">Max 3x per week (if option available)</div></div>
+      <div class="field"><div class="flabel">Expected Audience</div><div class="fval">10,000 — 100,000 (depends on website traffic)</div></div>
+      <div class="field"><div class="flabel">Expected CPL</div><div class="fval green">₹100-250 (warm audience = cheapest leads)</div></div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">🎨</div><h3>Ads to Add</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Ad 1 (STAR)</div><div class="fval green">Market Tamizha — best converter for warm audience</div></div>
+      <div class="field"><div class="flabel">Ad 2 (SUPPORT)</div><div class="fval blue">Creative ads — proven at scale</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- ADSET 6: RETARGETING FORM OPENERS -->
+<!-- ============================================ -->
+<div class="section" id="ad6">
+  <div class="stitle">Adset 6: Retargeting — Lead Form Openers Not Submitted — Full Setup</div>
+  <p style="color:#94a3b8;font-size:12px;padding-bottom:10px">CREATIVE: Urgency/scarcity + Site visit | GOAL: Convert people who ALMOST became leads | BUDGET: Campaign 3 (₹600/day)</p>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">1</div><h3>Adset Name & Conversion</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Adset Name</div><div class="fval blue">Adset 6 — Retargeting Form Openers — Apr 2026</div></div>
+      <div class="field"><div class="flabel">Conversion Location</div><div class="fval green">WhatsApp</div></div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">2</div><h3>Audience — Form Openers</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Advantage+ Audience</div><div class="fval red">SWITCH OFF</div></div>
+      <div class="field"><div class="flabel">Custom Audiences</div><div class="fval green">Select: "Lead Form — Opened but didn't submit — 90 days"</div></div>
+      <div class="field"><div class="flabel">Interests / Behaviors</div><div class="fval yellow">NONE — Leave blank. Custom Audience IS your targeting.</div></div>
+      <div class="tip-box">💡 <strong>This is FREE money:</strong> These people clicked your ad, opened the lead form, but stopped before submitting. They were 1 tap away from becoming a lead. Retargeting them with urgency messaging will generate the cheapest leads — expected CPL ₹80-200.</div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">3</div><h3>Location, Age & Gender</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Location</div><div class="fval blue">Tamil Nadu, India (entire state)</div></div>
+      <div class="field"><div class="flabel">Age Range</div><div class="fval green">25 — 55 (widest)</div></div>
+      <div class="field"><div class="flabel">Gender</div><div class="fval">All Genders</div></div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">4</div><h3>Placements & Schedule</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Placements</div><div class="fval green">Advantage+ Placements</div></div>
+      <div class="field"><div class="flabel">Adset Spend Limit</div><div class="fval yellow">Min: ₹350/day — Max: ₹800/day</div></div>
+      <div class="field"><div class="flabel">Expected Audience</div><div class="fval">5,000 — 50,000 (highest intent pool)</div></div>
+      <div class="field"><div class="flabel">Expected CPL</div><div class="fval green">₹80-200 (highest intent = cheapest leads in entire account)</div></div>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <div class="step-head"><div class="step-num">🎨</div><h3>Ads to Add</h3></div>
+    <div class="step-body">
+      <div class="field"><div class="flabel">Ad 1 (URGENCY)</div><div class="fval green">Scarcity creative — "Only XX plots left at ₹4,490/sq ft — Price increase after [date]"</div></div>
+      <div class="field"><div class="flabel">Ad 2 (SOCIAL PROOF)</div><div class="fval blue">Site visit invitation — "XX families already booked. Visit this weekend — Book free site tour"</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- COMMON MISTAKES -->
+<!-- ============================================ -->
+<div class="section" id="mistakes">
+  <div class="stitle">Common Mistakes That Kill Real Estate Plot Campaigns</div>
+  <p style="color:#94a3b8;font-size:12px;padding-bottom:10px">🚫 Targeting Mistakes — Avoid These</p>
+
+  <div class="mistake-card">
+    <h4>Mistake #1: Using "Everyone in this location" instead of "People LIVING in"</h4>
+    <p><strong>Impact:</strong> Tourists, delivery workers, and people just passing through Thandalam will see your ads. They'll never buy a ₹67L plot.</p>
+    <p class="fix">Fix: ALWAYS select "People living in this location" for every adset.</p>
+  </div>
+
+  <div class="mistake-card">
+    <h4>Mistake #2: Keeping Advantage+ Audience ON for a new campaign</h4>
+    <p><strong>Impact:</strong> Meta will ignore your interests and show ads to random people. Good for established accounts with lots of conversion data, but terrible for restructured campaigns.</p>
+    <p class="fix">Fix: Switch OFF for Weeks 1-4. Only test Advantage+ in Month 2 after you have 50+ lead conversions.</p>
+  </div>
+
+  <div class="mistake-card">
+    <h4>Mistake #3: Adding interests to a Retargeting/Custom audience</h4>
+    <p><strong>Impact:</strong> Shrinks audience from 50K to 5K. Meta can't optimize delivery with such a small pool. High CPM, high CPL.</p>
+    <p class="fix">Fix: Retargeting & Custom audiences = ONLY location + age. No interests, no behaviors, no narrowing.</p>
+  </div>
+
+  <div class="mistake-card">
+    <h4>Mistake #4: Using "Lowest Cost" bid strategy</h4>
+    <p><strong>Impact:</strong> Meta will spend your ENTIRE ₹6,000/day budget with no CPL control. Could get leads at ₹50 or ₹5,000 — no predictability.</p>
+    <p class="fix">Fix: Always use "Cost Cap" at ₹350 for prospecting campaigns. Meta will aim to deliver leads near this price.</p>
+  </div>
+
+  <div class="mistake-card">
+    <h4>Mistake #5: Not excluding existing leads</h4>
+    <p><strong>Impact:</strong> Same person fills your form 3 times. You think you have 30 leads but actually have 20 unique people. CPL is actually 50% higher than dashboard shows.</p>
+    <p class="fix">Fix: Create Custom Audience from Lead Form submissions, exclude it from ALL adsets.</p>
+  </div>
+
+  <div class="mistake-card">
+    <h4>Mistake #6: Audience overlap between adsets</h4>
+    <p><strong>Impact:</strong> Your adsets compete against each other in the auction. You bid against yourself and pay higher CPM.</p>
+    <p class="fix">Fix: Check overlap: Audiences → Select 2 audiences → "Show Audience Overlap." If > 30% overlap, exclude one adset's audience from the other.</p>
+  </div>
+
+  <div class="mistake-card">
+    <h4>Mistake #7: Using "More Volume" lead form instead of "Higher Intent"</h4>
+    <p><strong>Impact:</strong> Auto-submitted leads with fake numbers. Sales team wastes time calling dead numbers. Your current CPL ₹856 is partly caused by this — you're paying for garbage.</p>
+    <p class="fix">Fix: Switch to "Higher Intent" form with qualifying questions (timeline + budget). CPL goes up slightly, but contact rate doubles from ~30% to 60%+.</p>
+  </div>
+
+  <div class="mistake-card">
+    <h4>Mistake #8: Letting failed creatives eat budget (YOUR #1 ISSUE)</h4>
+    <p><strong>Impact:</strong> "Market Tamizha – Copy" (₹2,275 CPL), "Video ad" (₹2,959 CPL), "Video ad – Copy" (₹3,121 CPL) burned ₹37,437 in 30 days for just 24 leads. That's 26% of your entire budget WASTED.</p>
+    <p class="fix">Fix: Kill any ad with CPL above ₹700 after 3 days. Don't hope it improves — it won't. Reallocate to Market Tamizha immediately.</p>
+  </div>
+
+  <!-- SUMMARY TABLE -->
+  <div class="stitle">Quick Reference — All 6 Adsets Summary</div>
+  <table class="sum-table">
+    <thead>
+      <tr>
+        <th>Setting</th>
+        <th>Adset 1<br>Premium</th>
+        <th>Adset 2<br>Poonamallee</th>
+        <th>Adset 3<br>Sriperumbudur</th>
+        <th>Adset 4<br>Avadi-Ambattur</th>
+        <th>Adset 5<br>Retarget Web</th>
+        <th>Adset 6<br>Retarget Form</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td style="color:#60a5fa;font-weight:600">Adv+ Audience</td><td><span class="tag tag-off">OFF</span></td><td><span class="tag tag-off">OFF</span></td><td><span class="tag tag-off">OFF</span></td><td><span class="tag tag-off">OFF</span></td><td><span class="tag tag-off">OFF</span></td><td><span class="tag tag-off">OFF</span></td></tr>
+      <tr><td style="color:#60a5fa;font-weight:600">Location Type</td><td colspan="6">People LIVING in this location — ALL adsets</td></tr>
+      <tr><td style="color:#60a5fa;font-weight:600">Location</td><td>Chennai 40km + Bangalore + Coimbatore</td><td>Poonamallee 15km + Thandalam 10km</td><td>Sriperumbudur 15km + Oragadam 10km</td><td>Avadi 15km + Ambattur 10km + Porur 10km</td><td>Tamil Nadu (entire state)</td><td>Tamil Nadu (entire state)</td></tr>
+      <tr><td style="color:#60a5fa;font-weight:600">Age</td><td>28-55</td><td>30-50</td><td>25-45</td><td>28-50</td><td>25-55</td><td>25-55</td></tr>
+      <tr><td style="color:#60a5fa;font-weight:600">Gender</td><td colspan="6">All Genders — ALL adsets</td></tr>
+      <tr><td style="color:#60a5fa;font-weight:600">Narrow Audience?</td><td><span class="tag tag-off">NO</span></td><td><span class="tag tag-on">YES</span> (Local AND Property)</td><td><span class="tag tag-on">YES</span> (IT AND Property)</td><td><span class="tag tag-off">NO</span></td><td><span class="tag tag-off">NO</span> (no interests)</td><td><span class="tag tag-off">NO</span> (no interests)</td></tr>
+      <tr><td style="color:#60a5fa;font-weight:600">Conversion</td><td>Instant Form</td><td>Instant Form</td><td>Instant Form</td><td>Instant Form</td><td>WhatsApp</td><td>WhatsApp</td></tr>
+      <tr><td style="color:#60a5fa;font-weight:600">Audience Size</td><td>3M-8M</td><td>500K-2M</td><td>300K-1M</td><td>1M-4M</td><td>10K-100K</td><td>5K-50K</td></tr>
+      <tr><td style="color:#60a5fa;font-weight:600">Daily Budget</td><td>₹2,000</td><td>₹1,500</td><td>₹700</td><td>₹600</td><td>₹600</td><td>₹600</td></tr>
+      <tr><td style="color:#60a5fa;font-weight:600">Expected CPL</td><td style="color:#4ade80">₹280-350</td><td style="color:#4ade80">₹350-500</td><td style="color:#fbbf24">₹300-450</td><td style="color:#fbbf24">₹350-500</td><td style="color:#4ade80">₹100-250</td><td style="color:#4ade80">₹80-200</td></tr>
+      <tr><td style="color:#60a5fa;font-weight:600">Creatives</td><td>MT + MT V2 + MT V3</td><td>Creative ads + MT + Carousel</td><td>MT + Creative ads + Carousel</td><td>MT + Creative ads</td><td>MT + Creative ads</td><td>Urgency + Social Proof</td></tr>
+      <tr><td style="color:#60a5fa;font-weight:600">Placements</td><td colspan="6">Advantage+ Placements (ON) — ALL adsets</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="footer">
+  <strong>The Park Origin — Audience Setup Guide</strong> | Performance Marketing Intelligence | April 2026<br>
+  Budget: ₹6,000/day | Target CPL: ₹300-350 | NH4 Thandalam, Chennai | Propshell
+</div>
+
+</div><!-- /container if any -->
+
+<script>
+function showTab(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav a').forEach(a=>a.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById('nav-'+id).classList.add('active');
+}
+</script>
+</body>
+</html>
